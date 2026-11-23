@@ -1,7 +1,7 @@
 ---
 name: spluft-research-skill
 description: "External-knowledge requests (web/papers/docs/wiki/model): plan, micro-subagents, verified report. Own systems route to business-task-intake."
-version: 2.2.0
+version: 2.2.2
 author: "spluft (merged deep-request + research-request, 2026-10-13)"
 license: MIT
 metadata:
@@ -206,9 +206,13 @@ Reference that file — do not restate or contradict it. Research-specific extra
    submissions `https://api.pullpush.io/reddit/search/submission/?ids={thread_id}`;
    comments `.../search/comment/?link_id=t3_{thread_id}&size=100` (sort by score
    client-side; the `subreddit` param does NOT accept comma-separated lists);
-   PullPush 429s under batch/parallel queries → Arctic Shift archive
-   `https://arctic-shift.photon-reddit.com/api/...` (search + exact created_utc)
-   as fallback, then official docs for figures — or honest gap.
+   PullPush 429/526/down → Arctic Shift archive
+   `https://arctic-shift.photon-reddit.com/api/...` MUST be tried before any
+   `[LACK_OF_DATA]` on a Reddit query (search + exact created_utc; the comments
+   endpoint REJECTS generic queries — a `subreddit` param is required) — a leaf
+   that logs LACK_OF_DATA after PullPush errors alone while a sibling wave leaf
+   reached arctic-shift wasted coverage: steer it to the still-live fallback
+   instead; then official docs for figures — or honest gap.
 6. **Gap check** — missing subtopics; dedupe syndication (same claim from 2 mirrors
    = ONE source; one repo/blog link repeated across threads = ONE promotional source
    — report the campaign, never "community consensus"); drop out-of-time-box
@@ -362,6 +366,16 @@ the banned second pass). **Forced-adversarial
   through a terminal `python3` heredoc doing string replacement, with an assert that
   the new marker is absent before writing (idempotence guard).
 - After an S3 run, suggest `/new` — exhaustive context poisons quick answers.
+- HN comment citations must carry the story item-id AND the permalink; the critic
+  struck a quote attributed to the wrong thread ("3am agents" quoted under a
+  MacBook-Neo story). Without permalink the quote is unusable in synthesis.
+- PullPush is dead from this host (TLS EOF, since ~2026-11): treat Arctic Shift as
+  the PRIMARY Reddit channel; it works but rate-limits in bursts (422/429) — tell
+  leaves to keep Reddit probes to ≤4 and spread them, LACK_OF_DATA after two bursts
+  is honest, not a coverage failure.
+- Interrupted leaf with usable raw/ downloads: `delegate_task(action='continue')`
+  with "do NOT re-download what is in raw/" — converts an orphaned 10-min leaf into
+  a 10-min finish instead of a full re-run; verify the artifact exists before continue.
 
 ## Canonical copies & sync
 
