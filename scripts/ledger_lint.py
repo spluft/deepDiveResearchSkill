@@ -21,7 +21,7 @@ CLAIM_RE = re.compile(
     r"^- claim: (?P<claim>.+?) \| id: (?P<id>E\d+) \| url: (?P<url>https://[^|\s]+|none) \| "
     r"role: (?P<role>evidence|discovery) \| class: (?P<class>gov|academic|vendor|news|community|other) \| "
     r"retrieval: (?P<retrieval>full|partial|snippet|metadata) \| date: (?P<date>\d{4}-\d{2}-\d{2}|n/d) \| "
-    r"status: (?P<status>" + STATUSES + r") \| conf: (?P<conf>high|med|low)$")
+    r"status: (?P<status>" + STATUSES + r") \| conf: (?P<conf>high|med|low)(?: \| agreed-by: (?P<agreed>\d+))?$")
 STATUS_BACKING = {"VERIFIED", "SUPPORTED", "CORROBORATED"}
 RETR_BACKING = {"full", "partial"}
 COV_STATUSES = ("SUFFICIENT", "PARTIAL", "BLOCKED", "UNRESOLVED", "N-A")
@@ -175,6 +175,8 @@ def main():
         advs.append(("A2", f"duplicate URL ratio {len(urls) - len(uniq)}/{len(urls)} > 20%"))
     stats.append(f"parsed={n_parsed} malformed={len(bad)} findings={len(findings)} "
                  f"unique_urls={len(uniq)}/{len(urls)}")
+    ev_all = [d for d in findings.values() if d["role"] == "evidence"]
+    stats.append("evidence_undated=" + f"{sum(1 for d in ev_all if d['date'] == 'n/d')}/{len(ev_all)}")
     for field in ("status", "role", "retrieval"):
         stats.append(f"{field}: " + ", ".join(f"{k}={v}" for k, v in sorted(counts(findings, field).items())))
     for name in FILES:
@@ -191,6 +193,68 @@ def main():
     # A4: thin synthesis over many findings
     if not no_report and n_parsed >= 5 and (words := len(report.split())) < 400:
         advs.append(("A4", f"report {words} words with {n_parsed} findings (<400)"))
+
+    # A5: near-duplicate rate among outcome:new queries (query-layer spinning)
+    new_qs = []
+    for m in QUERY_RE.finditer(queries):
+        if m.group(2) == "new":
+            toks = {t[:5] for t in re.findall(r"[\w-]{4,}", m.group(1).lower())}
+            if len(toks) >= 3:
+                new_qs.append(toks)
+    spun = 0
+    for i in range(1, len(new_qs)):
+        for j in range(i):
+            if len(new_qs[i] & new_qs[j]) / min(len(new_qs[i]), len(new_qs[j])) >= 0.75:
+                spun += 1
+                break
+    if len(new_qs) >= 6 and spun / len(new_qs) >= 0.35:
+        advs.append(("A5", f"near-dup rate of new queries {spun}/{len(new_qs)} >= 35% — "
+                            f"stop rephrasing, escalate the channel (thin-result protocol)"))
+
+    # A6: era/date gaps under a time-sensitive brief
+    conc_eids = {n for ln in (conc or []) for n in EREF_RE.findall(ln)}
+    ts = re.search(r"(?i)\btime[- ]sensitive:\s*yes\b", brief)
+    if ts:
+        undated = [d["id"] for d in findings.values()
+                   if d["role"] == "evidence" and d["date"] == "n/d"
+                   and d["id"][1:] in conc_eids]
+        ev = [d for d in findings.values() if d["role"] == "evidence"]
+        nodate = sum(1 for d in ev if d["date"] == "n/d")
+        if undated:
+            advs.append(("A6", f"time-sensitive brief: conclusions rest on undated evidence "
+                                f"{undated} — run the phrase-copy check (references/verification.md)"))
+        if ev and nodate / len(ev) > 0.5:
+            advs.append(("A6", f"undated evidence {nodate}/{len(ev)} > 50% — era coverage at risk"))
+
+    # A7: verbatim sentence reused across different report sections
+    sections, cur = {}, "(preamble)"
+    sections[cur] = []
+    for ln in report.splitlines():
+        if ln.startswith("## "):
+            cur = ln[3:].strip(); sections.setdefault(cur, [])
+        else:
+            sections[cur].append(ln)
+    sec_of = {}
+    for name, lines in sections.items():
+        if name.split()[0] in ("Покрытие", "Coverage", "Sources", "Источники"):
+            continue
+        for ln in lines:
+            for sent in re.split(r"[.!?;]\s", ln.replace("- ", " ", 1)):
+                toks = re.findall(r"[\w-]+", sent.lower())
+                if len(toks) >= 8:
+                    key = " ".join(toks)
+                    sec_of.setdefault(key, set()).add(name)
+    dupsec = sorted(k for k, v in sec_of.items() if len(v) > 1)
+    if dupsec:
+        advs.append(("A7", f"verbatim sentence reused across sections ({len(dupsec)}; "
+                            f"cite [E-id] instead of restating): {dupsec[:2]}"))
+
+    # A8: length ceilings (3-7k token corridor ~ 5000 words; exec summary <= 300 words)
+    if not no_report:
+        if (rw := len(report.split())) > 5000:
+            advs.append(("A8", f"report {rw} words — above the 3-7k token ceiling"))
+        if conc and (cw := sum(len(ln.split()) for ln in conc)) > 300:
+            advs.append(("A8", f"exec summary {cw} words — above 300"))
 
     for name, detail in fails:
         print(f"FAIL: {name}: {detail}")

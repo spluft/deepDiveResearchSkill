@@ -1,0 +1,54 @@
+{
+ "task": "dr-pain-reddit-forums-2026-11",
+ "split": "holdout",
+ "time_sensitive": true,
+ "coverage": 1.0,
+ "gold": [
+  {
+   "id": "G1",
+   "claim": "Local DR gap is the retrieval stack, not the LLM (SearXNG bot-detected/junk-fed at research load)",
+   "matched": true,
+   "via": "SearXNG"
+  },
+  {
+   "id": "G2",
+   "claim": "Real agents use search-layer recency/domain filters + as-of boundary at tool layer",
+   "matched": true,
+   "via": "search_recency_filter"
+  },
+  {
+   "id": "G3",
+   "claim": "Small-team evals: own fixed question set + DeepResearch Bench RACE/FACT / BrowseComp-Small class",
+   "matched": true,
+   "via": "DeepResearch Bench"
+  },
+  {
+   "id": "G4",
+   "claim": "Unbounded revision loops are live upstream (open_deep_research #269 no max_revisions)",
+   "matched": true,
+   "via": "#269"
+  },
+  {
+   "id": "G5",
+   "claim": "Resumable synthesis (persisted ledger + rerunnable report pass) is the community fix for run-loss",
+   "matched": true,
+   "via": "synthes"
+  },
+  {
+   "id": "G6",
+   "claim": "Structured clarification rounds valued; pain is unstructured interrogation",
+   "matched": true,
+   "via": "clarif"
+  }
+ ],
+ "anti_hits": [],
+ "report_words": 1720,
+ "exec_summary_words": 284,
+ "length_ok": true,
+ "lint": {
+  "structural_fails": [],
+  "advisories": [],
+  "exit": 0
+ },
+ "deterministic_clean": true
+}

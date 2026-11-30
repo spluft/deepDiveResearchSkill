@@ -1,0 +1,60 @@
+{
+ "id": "deep-agent-pipelines-2026-11",
+ "split": "dev",
+ "time_sensitive": false,
+ "query": "Исследуй состояние deep-research пайплайнов для агентов (2026): анатомия живых фреймворков, что подтверждено источниками в предложенном потоке (триаж→план→волны→критик→отчёт), что противоречит данным.",
+ "provenance": "/mnt/git/spluft/infra/wiki/queries/deep-agent-pipelines-2026-11/report.md",
+ "gold": [
+  {
+   "id": "G1",
+   "claim": "Second self-review pass without NEW external evidence fails/degrades; round-2 only with new external evidence",
+   "any_of": [
+    "2310.01798",
+    "Kamoi",
+    "без новой внешней"
+   ],
+   "urls": [
+    "https://arxiv.org/abs/2310.01798"
+   ]
+  },
+  {
+   "id": "G2",
+   "claim": "Stop = saturation + hard budget cap, not fixed round count",
+   "any_of": [
+    "saturation"
+   ]
+  },
+  {
+   "id": "G3",
+   "claim": "Report generated ONE-SHOT; parallel section-by-section writing is disjointed",
+   "any_of": [
+    "ONE-SHOT",
+    "one-shot",
+    "disjointed",
+    "shattered"
+   ]
+  },
+  {
+   "id": "G4",
+   "claim": "Standalone topic-classification gate stage is unsupported (route by subtopics after the plan)",
+   "any_of": [
+    "гейт",
+    "gate",
+    "классификация тематики",
+    "topic"
+   ]
+  },
+  {
+   "id": "G5",
+   "claim": "Finding unit = verbatim quote + URL, not paraphrase",
+   "any_of": [
+    "verbatim",
+    "дослов"
+   ]
+  }
+ ],
+ "anti": [
+  "двойная петля критики подтверждена",
+  "фиксированные два раунда критика рекомендованы"
+ ]
+}

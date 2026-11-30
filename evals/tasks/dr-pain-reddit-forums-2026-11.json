@@ -1,0 +1,70 @@
+{
+ "id": "dr-pain-reddit-forums-2026-11",
+ "split": "holdout",
+ "time_sensitive": true,
+ "query": "Deep dive: что ломается при запуске deep-research агентов локально и какая сборка работает (Reddit r/LocalLLaMA, HN, GitHub-трекеры, OWUI), 2025-2026, + что используют как эвалы.",
+ "provenance": "/mnt/git/spluft/infra/wiki/queries/dr-pain-reddit-forums-2026-11/report.md",
+ "gold": [
+  {
+   "id": "G1",
+   "claim": "Local DR gap is the retrieval stack, not the LLM (SearXNG bot-detected/junk-fed at research load)",
+   "any_of": [
+    "SearXNG"
+   ],
+   "urls": [
+    "https://www.reddit.com/r/LocalLLaMA/comments/1wro7hg/",
+    "https://www.reddit.com/r/LocalLLaMA/comments/1xis2qz/"
+   ]
+  },
+  {
+   "id": "G2",
+   "claim": "Real agents use search-layer recency/domain filters + as-of boundary at tool layer",
+   "any_of": [
+    "search_recency_filter",
+    "as-of"
+   ],
+   "urls": [
+    "https://docs.perplexity.ai/docs/agent-api/tools/web-search"
+   ]
+  },
+  {
+   "id": "G3",
+   "claim": "Small-team evals: own fixed question set + DeepResearch Bench RACE/FACT / BrowseComp-Small class",
+   "any_of": [
+    "DeepResearch Bench",
+    "BrowseComp"
+   ],
+   "urls": [
+    "https://deepresearch-bench.github.io/"
+   ]
+  },
+  {
+   "id": "G4",
+   "claim": "Unbounded revision loops are live upstream (open_deep_research #269 no max_revisions)",
+   "any_of": [
+    "#269"
+   ]
+  },
+  {
+   "id": "G5",
+   "claim": "Resumable synthesis (persisted ledger + rerunnable report pass) is the community fix for run-loss",
+   "any_of": [
+    "synthes",
+    "resumable",
+    "перезапуск"
+   ]
+  },
+  {
+   "id": "G6",
+   "claim": "Structured clarification rounds valued; pain is unstructured interrogation",
+   "any_of": [
+    "clarif",
+    "уточн"
+   ]
+  }
+ ],
+ "anti": [
+  "99%.*доминирующ",
+  "исчерпывающ"
+ ]
+}

@@ -48,3 +48,26 @@ snippet-only finding cannot reach `## Выводы`; a CONTRADICTED claim surviv
 the report both-sides; stop: budget ⇒ no «исчерпывающ/exhaustive» wording;
 resume after context cut reads only `queries/deep-{session}/` and never re-runs
 waves.
+
+## Freshness & dating protocol (briefs with `time-sensitive: yes`)
+
+A page date is untrusted metadata: repost blogs carry fresh dates over stale
+copies. Protocol, in order:
+1. **Fact era ≠ page date.** The ledger `date:` is the fetched page's date; the
+   FACT's era comes from the quote's own wording (version numbers, "as of…").
+   Load-bearing temporal conclusions cite the fact era in the report.
+2. **No single-support rule.** A time-sensitive conclusion must not rest on one
+   evidence line with `date: n/d` or on a repost-looking page — two independent
+   sources with non-conflicting fact eras, or a primary source. Lint A6 lists
+   the n/d-backed conclusions for review.
+3. **Phrase-copy check** (parent, zero-LLM, only the top 2–3 load-bearing
+   temporal claims): take 5–8 distinctive words from the verbatim quote (not
+   boilerplate), run them as an exact-phrase web_search. The phrase found on a
+   page DATED EARLIER than the cited page's date ⇒ repost: downgrade the source
+   and re-find primary; log the probe in 00-queries.md. No older hit ⇒ keep,
+   note "phrase-copy checked".
+4. **Era-mixing** is a critic/judge conflict axis: a comparison spanning
+   generations without an as-of marker, or an old-era claim cited under a fresh
+   page date in the report, is a FIX verdict.
+5. Prefer primary over blog for temporal claims even when the blog "looks
+   fresher" (source-routing rule).

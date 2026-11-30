@@ -33,3 +33,14 @@ to a decomposed task, chosen after planning, by subtopic.
 - Prefer the known specialist source over a broad search when one exists.
 - Domain-restricted search where the tool supports it (`site:`, database UIs,
   the endpoint kit in oss-project-eval-apis.md).
+- Content farms never carry a conclusion alone. Tells (enumerated in the critic
+  prompt): `/best-…-{year}/` or `/top-\d+-…` slugs, template "last updated" dates,
+  tens of thousands of same-shaped pages on the domain, affiliate blocks, no
+  primary source inside. Such a page is at most a popularity indicator; when a
+  primary source (docs, paper, repo, vendor engineering post, .gov) exists for
+  the same fact, the ledger must carry the primary, not the farm.
+- Cross-channel agreement: when the same URL is surfaced by >=2 INDEPENDENT
+  channels (generic search, HN Algolia, Arctic Shift, GitHub API, cited-by), append
+  the optional field `| agreed-by: {n}` to its ledger line — the tie-breaker for
+  discovery->evidence promotion and role choice. Independent means different
+  corpora, not two mirrors of one syndication feed.

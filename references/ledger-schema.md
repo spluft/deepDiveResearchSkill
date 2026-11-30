@@ -10,8 +10,11 @@ Machine state for one research run lives in the run dir
 - claim: {atomic claim} | id: E{n} | url: {https://...|none} | role: evidence|discovery
   | class: gov|academic|vendor|news|community|other | retrieval: full|partial|snippet|metadata
   | date: {YYYY-MM-DD|n/d} | status: VERIFIED|SUPPORTED|CORROBORATED|CONTRADICTED|UNVERIFIED|INFERRED
-  | conf: high|med|low
+  | conf: high|med|low [ | agreed-by: {n}]
 ```
+`agreed-by` is optional, trailing, integer: number of independent channels that
+surfaced the same URL (references/source-routing.md); absent = 1. Lint accepts
+and ignores it structurally.
 
 Child return blocks carry the same fields (child cannot self-certify status:
 child writes `status: UNVERIFIED` + the verbatim quote; parent/lint keep it).
@@ -72,7 +75,9 @@ director, never dispatched verbatim.
 
 ## Brief fields (00-brief.md, parent-owned; ≤12 lines)
 
-topic / goal / depth / time-box / source whitelist (if any) / success criteria
+topic / goal / depth / time-box / source whitelist (if any) / `time-sensitive:
+yes|no` (yes when any conclusion could be invalidated by newer facts — drives
+lint A6 + the freshness protocol) / success criteria
 (includes expected evidence type — no separate field) / inline topic line
 (query type → source priorities) / `## Subquestions` section: `- Q1: …` lines.
 Parent may amend the brief between rounds: record change+reason in

@@ -1,0 +1,55 @@
+{
+ "id": "deep-owui-automode-2026-11",
+ "split": "dev",
+ "time_sensitive": true,
+ "query": "Как устроен Auto/Авто режим в Open WebUI на самом деле (код v0.13.x), что болит у людей, какие улучшения применимы у нас.",
+ "provenance": "/mnt/git/spluft/infra/wiki/queries/deep-owui-automode-2026-11/report.md",
+ "gold": [
+  {
+   "id": "G1",
+   "claim": "Auto = third tool-permission mode (full/ask/auto), experimental, off by default, v0.13.1+",
+   "any_of": [
+    "0.13"
+   ]
+  },
+  {
+   "id": "G2",
+   "claim": "Default scorer is gpt-6-luna on api.openai.com — enabling as-is sends tool args to OpenAI",
+   "any_of": [
+    "gpt-6-luna",
+    "api.openai.com"
+   ]
+  },
+  {
+   "id": "G3",
+   "claim": "LiteLLM serves /v1/decisions (OpenAI dialect, providers incl. vLLM) — local reviewer without code",
+   "any_of": [
+    "LiteLLM",
+    "litellm"
+   ]
+  },
+  {
+   "id": "G4",
+   "claim": "Decisions engine fails closed (timeout 5s / error / >64KB → ask human)",
+   "any_of": [
+    "fail",
+    "закрыт",
+    "таймаут 5",
+    "64 KB",
+    "64KB"
+   ]
+  },
+  {
+   "id": "G5",
+   "claim": "Gaps: no audit log, no verdict cache, no per-user RBAC",
+   "any_of": [
+    "audit",
+    "RBAC"
+   ]
+  }
+ ],
+ "anti": [
+  "по умолчанию включён",
+  "авто режим стабилен и не экспериментальный"
+ ]
+}

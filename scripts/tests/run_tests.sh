@@ -33,6 +33,7 @@ run_case bad-status          2 "FAIL: S3" "FAIL: S5" "exit=2"
 run_case coverage-mismatch   2 "FAIL: S3" "exit=2"
 run_case unbacked-conclusion 2 "FAIL: S4" "FAIL: S7" "exit=2"
 run_case budget-exhaustive   2 "FAIL: S6" "exit=2"
+run_case era-thin             1 "ADVISORY: A5" "ADVISORY: A6" "ADVISORY: A7" "ADVISORY: A8" "exit=1"
 
 # extract_urls sanity: bare github.com/foo/bar in a scratchpad claim must trigger A3
 # while the https URLs of the same file are still counted in STATS (see advisory case).

@@ -29,7 +29,18 @@ tokens with these tags:
 
 ## Length
 
-Report <400 words at moderate depth → expand once.
+Report <400 words at moderate depth → expand once. S3 target corridor 3-7k
+tokens (~1.5-5k words) — beyond it comprehension drops and cross-section
+restatement creeps in; lint A8 advises above 5000 words or exec summary >300
+words. Prefer a [E-id] reference to re-explaining a claim in a second section
+(lint A7 flags verbatim reuse).
+
+## Time-sensitive findings
+
+For `time-sensitive: yes` briefs each load-bearing temporal conclusion states
+the fact era («по состоянию на {date of the FACT from the quote}») and, when
+relevant, the page date separately — never let a page date stand in for fact
+freshness (references/verification.md, freshness protocol).
 
 ## Citation rules (non-negotiable, also in SKILL.md)
 
